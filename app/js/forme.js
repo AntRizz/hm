@@ -1,12 +1,57 @@
-// Prodotti personali (INS-6): forma + colore + simbolo. File del thread 1. PROVVISORIO.
+// Prodotti personali (INS-6): forma + colore + simbolo. File del thread 1.
 // Illustrazione = img/forme/<forma>-<colore>.webp (etichetta vuota) + img/simboli/<simbolo>.webp sopra l'etichetta.
-// etichetta: centro x, centro y e larghezza del simbolo, in percentuale del riquadro 256x256.
+// etichetta: centro x, centro y e larghezza del simbolo, in percentuale del riquadro 256x256 (misurate da scripts/disegni/rifinisci.py).
+// Gli id sono salvati nei dati e nei testi condivisi: NON cambiarli mai. Aggiungerne è permesso.
 export const FORME = [
-  { id: 'flacone', nome: 'Flacone grande', etichetta: { x: 50, y: 65, w: 30 } },
+  { id: 'flacone', nome: 'Flacone grande', etichetta: { x: 49.7, y: 74.5, w: 28.7 } },
+  { id: 'bottiglia', nome: 'Bottiglia', etichetta: { x: 49.8, y: 71.4, w: 27.6 } },
+  { id: 'barattolo', nome: 'Barattolo di vetro', etichetta: { x: 49.9, y: 67.2, w: 28.8 } },
+  { id: 'lattina', nome: 'Lattina', etichetta: { x: 49.8, y: 58.6, w: 39.1 } },
+  { id: 'vasetto', nome: 'Vasetto', etichetta: { x: 49.9, y: 68.8, w: 35.7 } },
+  { id: 'scatola', nome: 'Scatola', etichetta: { x: 46.1, y: 57.8, w: 44.3 } },
+  { id: 'pacco', nome: 'Pacco', etichetta: { x: 49.9, y: 62.2, w: 32.2 } },
+  { id: 'sacchetto', nome: 'Sacchetto', etichetta: { x: 49.9, y: 54, w: 32.5 } },
+  { id: 'spruzzino', nome: 'Spruzzino', etichetta: { x: 50.5, y: 74.5, w: 25.6 } },
+  { id: 'tubetto', nome: 'Tubetto', etichetta: { x: 49.7, y: 53.8, w: 23.3 } },
+  { id: 'rotolo', nome: 'Rotolo', etichetta: { x: 45, y: 55.8, w: 36 } },
 ];
 export const COLORI = [
   { id: 'azzurro', nome: 'Azzurro', hex: '#6f9fc2' },
+  { id: 'blu', nome: 'Blu', hex: '#3f5f85' },
+  { id: 'verde', nome: 'Verde', hex: '#7f9f6a' },
+  { id: 'giallo', nome: 'Giallo', hex: '#dcb84f' },
+  { id: 'arancio', nome: 'Arancio', hex: '#d98c4a' },
+  { id: 'mattone', nome: 'Rosso mattone', hex: '#b5543a' },
+  { id: 'rosa', nome: 'Rosa', hex: '#d59aa4' },
+  { id: 'viola', nome: 'Viola', hex: '#8f7fb0' },
+  { id: 'marrone', nome: 'Marrone', hex: '#8a6242' },
+  { id: 'panna', nome: 'Panna', hex: '#e9e1d2' },
 ];
 export const SIMBOLI = [
   { id: 'fiore', nome: 'Fiore' },
+  { id: 'foglia', nome: 'Foglia' },
+  { id: 'goccia', nome: 'Goccia' },
+  { id: 'bolle', nome: 'Bolle' },
+  { id: 'scintille', nome: 'Scintille' },
+  { id: 'stella', nome: 'Stella' },
+  { id: 'cuore', nome: 'Cuore' },
+  { id: 'casa', nome: 'Casa' },
+  { id: 'neonato', nome: 'Neonato' },
+  { id: 'animale', nome: 'Animale' },
+  { id: 'sole', nome: 'Sole' },
+  { id: 'fiocco', nome: 'Fiocco di neve' },
+  { id: 'mela', nome: 'Mela' },
+  { id: 'limone', nome: 'Limone' },
+  { id: 'pomodoro', nome: 'Pomodoro' },
+  { id: 'carota', nome: 'Carota' },
+  { id: 'spiga', nome: 'Spiga' },
+  { id: 'pane', nome: 'Pane' },
+  { id: 'formaggio', nome: 'Formaggio' },
+  { id: 'uovo', nome: 'Uovo' },
+  { id: 'carne', nome: 'Carne' },
+  { id: 'pesce', nome: 'Pesce' },
+  { id: 'biscotto', nome: 'Biscotto' },
+  { id: 'tazza', nome: 'Tazza' },
+  { id: 'dente', nome: 'Dente' },
+  { id: 'maglietta', nome: 'Maglietta' },
 ];

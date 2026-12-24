@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Una casa con un vasetto. Misure per l'icona "maskable" di Android (cerchio sicuro di raggio 205);
+       nelle altre il gruppo "segno" è ingrandito 1,2 volte e lo sfondo ha gli angoli tondi (rx 112). -->
+  <rect width="512" height="512" fill="#a5553d"/>
+  <g id="segno" transform="translate(256 256) scale(1) translate(-256 -256)">
+    <path d="M256 116 L388 226 V364 a24 24 0 0 1 -24 24 H148 a24 24 0 0 1 -24 -24 V226 Z" fill="#faf6f0" stroke="#faf6f0" stroke-width="28" stroke-linejoin="round"/>
+    <rect x="196" y="204" width="120" height="34" rx="12" fill="#a5553d"/>
+    <path d="M206 250 h100 c18 10 28 26 28 46 v44 a28 28 0 0 1 -28 28 h-100 a28 28 0 0 1 -28 -28 v-44 c0 -20 10 -36 28 -46 Z" fill="#a5553d"/>
+    <path d="M178 294 h156 v38 h-156 Z" fill="#faf6f0"/>
+    <path d="M178 294 h10 v38 h-10 Z M324 294 h10 v38 h-10 Z" fill="#a5553d"/>
+  </g>
+</svg>

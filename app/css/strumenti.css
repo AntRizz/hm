@@ -1,1 +1,20 @@
-/* strumenti: vedi CONTRATTO.md */
+/* Impostazioni, strumenti e importazione (STR, DAT-3) */
+.foglio--impostazioni .foglio__corpo { gap: var(--s4); }
+.righe { display: flex; flex-direction: column; background: var(--carta); border: 1px solid var(--linea); border-radius: var(--raggio); overflow: hidden; }
+.foglio--impostazioni h3 { padding-bottom: var(--s2); }
+.riga { display: flex; align-items: center; gap: var(--s4); width: 100%; min-height: 56px; padding: var(--s2) var(--s4); text-align: left; line-height: 20px; cursor: pointer; transition: background var(--breve), opacity var(--breve); }
+.riga + .riga { border-top: 1px solid var(--linea); }
+.riga:active { background: var(--accento-velo); }
+.riga:disabled { background: none; cursor: default; }
+.riga:disabled > * { opacity: .38; }
+.riga:focus-visible, .riga:has(:focus-visible) { outline: 3px solid rgb(165 85 61 / .45); outline-offset: -4px; border-radius: var(--raggio); }
+.riga > .icona { color: var(--accento); }
+.riga > input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--accento); outline: none; }
+.riga__testi { flex: 1; display: flex; flex-direction: column; }
+.riga__spiega { font-size: var(--t-piccolo); color: var(--tenue); overflow-wrap: anywhere; }
+
+.anteprima-testo { white-space: pre-line; overflow-wrap: anywhere; padding: var(--s3) var(--s4); background: var(--carta); border: 1px solid var(--linea); border-radius: var(--raggio); font-size: var(--t-piccolo); line-height: 20px; color: var(--tenue); }
+.anteprima__totale { font-size: var(--t-medio); font-weight: 500; line-height: 28px; }
+.anteprima__luoghi li { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) 0; line-height: 24px; border-top: 1px solid var(--linea); }
+.anteprima__luoghi b, .anteprima__scelta b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.anteprima__scelta { display: flex; flex-direction: column; gap: var(--s1); }
