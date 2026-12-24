@@ -6,7 +6,8 @@ import { createRequire } from 'node:module';
 import { CATALOGO } from '../app/js/catalogo.js';
 import { FORME, COLORI, SIMBOLI } from '../app/js/forme.js';
 
-const { chromium } = createRequire(import.meta.url)('playwright');
+let chromium = null;
+try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* su GitHub non c'è: si salta solo la prova che misura nel browser */ }
 const IMG = new URL('../app/img/', import.meta.url);
 const LUOGHI = ['frigorifero', 'dispensa', 'bagno', 'lavanderia'];
 const normale = (s) => s.toLowerCase().replace(/[‘’']/g, "'").trim();
@@ -75,7 +76,7 @@ test('QUA-4: le immagini pesano meno di 9 MB in tutto', () => {
   assert.ok(peso < 9e6, `${(peso / 1e6).toFixed(1)} MB`);
 });
 
-test('DES-13 STI-3: i nomi stanno in 2 righe da 76 px; i disegni sono centrati, appoggiati e mai tagliati', async () => {
+test('DES-13 STI-3: i nomi stanno in 2 righe da 76 px; i disegni sono centrati, appoggiati e mai tagliati', { skip: !chromium }, async () => {
   const browser = await chromium.launch();
   try {
     const p = await browser.newPage();

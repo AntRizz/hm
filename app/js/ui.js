@@ -103,9 +103,30 @@ export function apriFoglio({ titolo, contenuto, azioni = [], alto = false, class
   document.body.append(d);
   d.showModal();
   if (!d.querySelector('[autofocus]')) d.querySelector('h2').focus({ preventScroll: true });
-  return { elemento: d, corpo, chiudi, chiuso };
+  const foglio = { elemento: d, corpo, chiudi, chiuso };
+  seguiTastiera(foglio);
+  return foglio;
 }
 
+/**
+ * La tastiera di Android e iPhone copre la pagina senza rimpicciolirla: il foglio si sposta sopra,
+ * così i pulsanti di conferma restano raggiungibili.
+ */
+function seguiTastiera({ elemento, chiuso }) {
+  const vista = globalThis.visualViewport;
+  if (!vista) return;
+  const adatta = () => {
+    const coperta = vista.scale > 1.01 ? 0 : Math.round(innerHeight - vista.height - vista.offsetTop);
+    const aperta = coperta > 100;
+    elemento.classList.toggle('foglio--tastiera', aperta);
+    elemento.style.setProperty('--tastiera', `${aperta ? coperta : 0}px`);
+    if (aperta && elemento.contains(document.activeElement)) document.activeElement.scrollIntoView({ block: 'nearest' });
+  };
+  vista.addEventListener('resize', adatta);
+  vista.addEventListener('scroll', adatta);
+  adatta();
+  chiuso.then(() => { vista.removeEventListener('resize', adatta); vista.removeEventListener('scroll', adatta); });
+}
 /** Domanda con più risposte. scelte: [{testo, valore, tipo}]. Chiudere vale undefined. */
 export function chiedi({ titolo, testo, scelte }) {
   const f = apriFoglio({
@@ -124,7 +145,9 @@ let avvisoCorrente = null;
 function salvaAvviso(foglio) {
   const e = avvisoCorrente?.elemento;
   if (!e || !foglio.contains(e)) return;
-  document.body.append(e);
+  // Un foglio modale rende inerte il resto della pagina: l'avviso va in quello ancora aperto, se c'è.
+  const aperti = [...document.querySelectorAll('dialog[open]')].filter((d) => d !== foglio);
+  (aperti.at(-1) ?? document.body).append(e);
   e.showPopover?.();
 }
 /**
@@ -132,6 +155,8 @@ function salvaAvviso(foglio) {
  * Restituisce {chiudi}. Si vede anche sopra i fogli aperti.
  */
 export function avviso(testo, { azione, onAzione, durata = azione ? 5000 : 3000, errore = false } = {}) {
+  // Un errore (es. memoria piena) non viene coperto dall'avviso dell'azione che lo ha causato.
+  if (avvisoCorrente?.errore && !errore) return { chiudi() {} };
   avvisoCorrente?.chiudi();
   const e = el('div', { class: `avviso${errore ? ' avviso--errore' : ''}`, role: errore ? 'alert' : 'status', popover: 'manual' }, el('span', { testo }),
     azione && el('button', { type: 'button', class: 'avviso__azione', testo: azione, onClick: () => { a.chiudi(); onAzione?.(); } }));
@@ -139,7 +164,7 @@ export function avviso(testo, { azione, onAzione, durata = azione ? 5000 : 3000,
   (aperti[aperti.length - 1] ?? document.body).append(e);
   e.showPopover?.();
   const tempo = setTimeout(() => a.chiudi(), durata);
-  const a = { elemento: e, chiudi() { clearTimeout(tempo); e.remove(); if (avvisoCorrente === a) avvisoCorrente = null; } };
+  const a = { elemento: e, errore, chiudi() { clearTimeout(tempo); e.remove(); if (avvisoCorrente === a) avvisoCorrente = null; } };
   avvisoCorrente = a;
   return a;
 }

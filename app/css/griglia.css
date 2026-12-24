@@ -2,7 +2,7 @@
 .luogo { display: flex; flex-direction: column; }
 .spazio { flex: 1; min-height: 0; position: relative; padding: 0 var(--margine); display: flex; align-items: center; justify-content: center; container: luogo / size; }
 /* Sul tablet la larghezza segue l'altezza, così le celle restano proporzionate (QUA-3) */
-.mobile { flex: none; width: min(100%, 90cqh); display: flex; flex-direction: column; position: relative; }
+.mobile { flex: none; width: round(down, min(100%, 90cqh), 8px); display: flex; flex-direction: column; position: relative; }
 
 /* --riga la calcola griglia.js: 4 mensole intere in px interi (SCR-12) */
 .vista { --riga: 100px; flex: none; height: calc(4 * var(--riga)); position: relative; overflow: hidden; overflow: clip; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }

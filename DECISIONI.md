@@ -31,3 +31,12 @@
 8. **Prodotti personali**: si sceglie anche la categoria (già impostata su "Altri prodotti"), perché decide mensola e zona del frigorifero.
 9. **Telefono coricato**: 4 mensole intere non ci stanno; appare l'invito a girarlo. Il tablet funziona nei due versi.
 10. **Barra**: "Frigo" e "Lista" al posto dei nomi interi, per restare a 14 px con 5 voci uguali a 360 px.
+11. **Service worker**: i file sono conservati per impronta; la versione nuova si attiva quando HM viene chiusa e riaperta, mai a metà.
+12. **PDF**: generatore scritto apposta (circa 200 righe), con i caratteri standard del PDF; le emoji nei nomi personali non vengono stampate.
+13. **"Unisci o sostituisci"** si chiede solo se ci sono già dati dello stesso tipo di quelli importati.
+14. **Schermi bassi (es. 360×640)**: la quantità sta in un tondino accanto al disegno, così il disegno resta grande.
+15. **Quantità 1**: nella striscia niente contatore, solo "Consuma" e la matita. Una pressione lunga senza movimento vale come un tocco.
+16. **Prodotto appena aggiunto**: le mensole scorrono fino a mostrarlo.
+17. **Lista a 360 px**: il numero è un pulsante che si apre in − n +, così il nome ha spazio.
+18. **Dopo un'aggiunta** si torna al catalogo, pronto per il prodotto successivo.
+19. **Licenza dei disegni**: al commit usato di Noto Emoji il README dice Apache 2.0 e il file LICENSE contiene la SIL OFL 1.1; HM include entrambi i testi (`docs/LICENZE-IMMAGINI.md`).

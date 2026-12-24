@@ -93,7 +93,7 @@ h2:focus { outline: none; }
 .pulsante-icona:active { background: var(--accento-velo); }
 
 .contatore { flex: none; display: inline-flex; align-items: center; height: 48px; border-radius: 24px; background: var(--carta); box-shadow: inset 0 0 0 1px var(--linea); }
-.contatore__numero { width: 40px; height: 48px; border: 0; padding: 0; background: none; text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; }
+.contatore__numero { width: 48px; height: 48px; border: 0; padding: 0; background: none; text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; }
 .contatore__numero:focus-visible { outline-offset: -4px; border-radius: var(--s2); }
 
 /* Campi */
@@ -119,6 +119,10 @@ h2:focus { outline: none; }
 .foglio__corpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--s1) var(--margine) var(--s6); display: flex; flex-direction: column; gap: var(--s4); }
 .foglio__azioni { flex: none; display: flex; flex-direction: column; gap: var(--s2); padding: var(--s3) var(--margine) calc(var(--s4) + var(--sotto)); border-top: 1px solid var(--linea); }
 .foglio--domanda .foglio__azioni { border-top: 0; }
+/* Tastiera del telefono aperta: il foglio le sale sopra */
+.foglio.foglio--tastiera { bottom: var(--tastiera); max-height: calc(100dvh - var(--tastiera) - 8px); }
+.foglio--tastiera.foglio--alto { height: calc(100dvh - var(--tastiera) - 8px); }
+.foglio--tastiera .foglio__azioni { padding-bottom: var(--s3); }
 @media (min-width: 700px) {
   .foglio { inset: 0; margin: auto; border-radius: 24px; height: fit-content; max-height: min(800px, calc(100dvh - 96px)); }
   .foglio--alto { height: min(800px, calc(100dvh - 96px)); }

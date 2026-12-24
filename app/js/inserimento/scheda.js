@@ -54,7 +54,7 @@ export function apriCreazione({ nome: iniziale = '', luogo: partenza, perLista }
   function aggiorna() {
     const gia = nome.campo.value.trim() && giaPresente(nome.campo.value, luogo.valore);
     // Un prodotto con lo stesso nome conserva il disegno che ha: meglio dirlo prima
-    nota.textContent = situazione(nome.campo.value, luogo.valore, quanti.valore, perLista).nota || (gia ? 'Lo conosci già: resta il suo disegno.' : '');
+    nota.textContent = situazione(nome.campo.value, luogo.valore, quanti.valore, perLista).nota || (gia && (gia.catalogoId || gia.quantita > 0) ? 'Lo conosci già: resta il suo disegno.' : '');
   }
   mostra(aspetto.valore()); aggiorna();
   nome.campo.addEventListener('input', aggiorna);

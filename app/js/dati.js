@@ -120,7 +120,11 @@ function crea(origine, luogo) {
 function trovaOCrea(origine, luogo) {
   const nome = pulisci(origine.nome ?? perId.get(origine.catalogoId)?.nome, NOME_MASSIMO);
   const gia = stesso(nome, luogo);
-  if (gia) return gia;
+  if (gia) {
+    // Un prodotto personale finito e ricreato prende il nuovo aspetto
+    if (!gia.catalogoId && gia.quantita === 0 && origine.ill) { gia.ill = verificaIll(origine.ill); if (TUTTE_LE_CATEGORIE.includes(origine.categoria)) gia.categoria = origine.categoria; }
+    return gia;
+  }
   const p = crea(origine, luogo);
   stato.prodotti.push(p);
   return p;

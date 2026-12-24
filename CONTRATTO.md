@@ -52,6 +52,7 @@ Ogni modulo di pannello restituisce `{ elemento, mostra(), nascondi() }`. `app.j
 ```
 section.luogo.luogo--<id>
   div.spazio                      riempie l'altezza libera, centra il mobile, padding laterale --margine
+    div.posizione                 indicatore sottile nel margine, solo con più di 4 mensole
     div.mobile                    cornice, FERMA. Ci dipinge la scena (fianchi, sfondo interno, bordo)
       [scena.sopra()]             elemento fermo sopra la vista (cappello, luce, cornicione), facoltativo
       div.vista                   finestra con 4 mensole esatte, overflow nascosto; --riga = altezza di una mensola in px interi

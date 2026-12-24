@@ -1,9 +1,5 @@
 /* Inserimento e catalogo (thread 5) */
 
-/* Fogli con campi: con la tastiera aperta salgono sopra di essa */
-.modulo.foglio--tastiera { bottom: var(--tastiera); max-height: calc(100dvh - var(--tastiera) - 8px); }
-.modulo.foglio--tastiera.foglio--alto { height: calc(100dvh - var(--tastiera) - 8px); }
-.modulo.foglio--tastiera .foglio__azioni { padding-bottom: var(--s3); }
 .modulo .foglio__testa h2 { overflow-wrap: anywhere; }
 
 /* Catalogo: ricerca, luoghi e categorie fermi, scorre solo l'elenco */
@@ -69,7 +65,6 @@
 }
 
 /* DES-8: anche il numero è toccabile */
-.modulo .contatore__numero { width: 48px; }
 
 /* Passo della quantità */
 .modulo--quantita .foglio__corpo { align-items: center; padding-bottom: var(--s3); }

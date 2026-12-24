@@ -70,6 +70,7 @@ export function leggiTesto(testo) {
   if (!t.trim()) throw new ErroreFormato('Incolla prima il testo ricevuto.');
   const inizio = /HM(\d+)\s*:\s*([A-Z])\s*:/.exec(t);
   if (!inizio) throw new ErroreFormato('Nel testo non c’è il codice di HM. Copia tutto il messaggio, fino all’ultima riga.');
+  if ((t.match(/HM\d+\s*:\s*[A-Z]\s*:/g) ?? []).length > 1) throw new ErroreFormato('Ci sono due testi di HM. Importane uno alla volta.');
   if (Number(inizio[1]) > VERSIONE_FORMATO) throw new ErroreFormato('Il testo viene da una versione più recente di HM. Aggiorna l’app e riprova.');
   const m = /HM1:([SL]):([0-9a-f]{8}):(\d+):([A-Za-z0-9+/]*):HM/.exec(t.slice(inizio.index).replace(/\s+/g, ''));
   if (!m || Number(m[3]) !== m[4].length) throw new ErroreFormato(ROTTO);
