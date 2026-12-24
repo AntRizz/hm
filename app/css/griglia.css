@@ -1,0 +1,14 @@
+/* PROVVISORIO: thread 2 */
+.luogo { display: flex; flex-direction: column; }
+.spazio { flex: 1; min-height: 0; padding: 0 var(--margine); display: flex; justify-content: center; }
+.mobile { width: 100%; max-width: 880px; display: flex; flex-direction: column; min-height: 0; position: relative; }
+.vista { flex: 1; min-height: 0; overflow: hidden; position: relative; container-type: size; }
+.mensola { height: 25cqh; display: flex; flex-direction: column; position: relative; }
+.mensola__posti { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; }
+.posto { height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.posto__disegno { height: 100%; aspect-ratio: 1; max-width: 88%; display: flex; align-items: flex-end; }
+.mensola__piano { height: 4px; }
+.mensola__nomi { display: grid; grid-template-columns: repeat(4, 1fr); min-height: 52px; text-align: center; font-size: var(--t-piccolo); line-height: 16px; }
+.targa__quantita { display: block; color: var(--accento); font-weight: 500; }
+.targa__nome { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; letter-spacing: -.02em; }
+.invito { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
