@@ -3,7 +3,7 @@
 import { el } from '../ui.js';
 
 export const SCENA = {
-  invito: { titolo: 'Il bagno è vuoto', testo: 'Aggiungi il primo prodotto: lo vedrai qui.' },
+  invito: { titolo: 'Il bagno è vuoto', testo: 'Aggiungi il primo prodotto.' },
   sopra: () => el('div', { class: 'bagno-lampada', 'aria-hidden': 'true' }),
   sotto: () => el('div', { class: 'bagno-asta', 'aria-hidden': 'true' },
     el('span', { class: 'bagno-telo' }), el('span', { class: 'bagno-telo' })),

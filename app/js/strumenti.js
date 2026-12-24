@@ -45,7 +45,7 @@ function cambiaNome() {
   const campo = campoTesto({ etichetta: 'Nome della casa', valore: casa(), maxlength: '40', autofocus: true, enterkeyhint: 'done', aiuto: 'Lascia vuoto per non mostrarlo.' });
   const salva = () => { if (campo.campo.value.trim() !== casa()) impostaCasa(campo.campo.value); f.chiudi(); };
   campo.campo.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); salva(); } });
-  const f = apriFoglio({ titolo: 'Nome della casa', contenuto: campo, azioni: [pulsante({ testo: 'Salva', tipo: 'primario', largo: true, onClick: salva })] });
+  const f = apriFoglio({ titolo: 'La tua casa', contenuto: campo, azioni: [pulsante({ testo: 'Salva', tipo: 'primario', largo: true, onClick: salva })] });
 }
 async function cancellaDati(foglio) {
   if (!await conferma({ titolo: 'Cancellare tutti i dati?', testo: 'Scorte, lista della spesa e nome della casa vengono cancellati da questo dispositivo. Non si può annullare.', si: 'Cancella tutto', no: 'Non cancellare', pericolo: true })) return;

@@ -2,7 +2,7 @@
 import { el } from '../ui.js';
 
 export const SCENA = {
-  invito: { titolo: 'La dispensa è vuota', testo: 'Aggiungi il primo prodotto: lo vedrai qui.' },
+  invito: { titolo: 'La dispensa è vuota', testo: 'Aggiungi il primo prodotto.' },
   sopra: () => el('div', { class: 'dispensa__cornicione', 'aria-hidden': 'true' }),
   sotto: () => el('div', { class: 'dispensa__zoccolo', 'aria-hidden': 'true' }),
 };

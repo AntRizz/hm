@@ -40,3 +40,5 @@
 17. **Lista a 360 px**: il numero è un pulsante che si apre in − n +, così il nome ha spazio.
 18. **Dopo un'aggiunta** si torna al catalogo, pronto per il prodotto successivo.
 19. **Licenza dei disegni**: al commit usato di Noto Emoji il README dice Apache 2.0 e il file LICENSE contiene la SIL OFL 1.1; HM include entrambi i testi (`docs/LICENZE-IMMAGINI.md`).
+20. **Doppio tocco**: per 0,3 secondi un foglio appena aperto ignora i tocchi nello stesso punto di quello che lo ha aperto, così il secondo colpo non lo chiude e non preme "Sostituisci".
+21. **"Annulla" e fogli**: se si apre un foglio mentre "Annulla" è visibile nel pannello, l'avviso passa sopra il foglio e resta usabile. Gli avvisi senza "Annulla" si chiudono con un tocco.

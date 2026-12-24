@@ -6,7 +6,7 @@ const macchina = () => el('span', { class: 'lav-macchina' },
   el('span', { class: 'lav-cassetto' }), el('span', { class: 'lav-manopola' }), el('span', { class: 'lav-schermo' }));
 
 export const SCENA = {
-  invito: { titolo: 'La lavanderia è vuota', testo: 'Aggiungi il primo prodotto: lo vedrai qui.' },
+  invito: { titolo: 'La lavanderia è vuota', testo: 'Aggiungi il primo prodotto.' },
   sopra: () => el('div', { class: 'lav-traversa', 'aria-hidden': 'true' }),
   sotto: () => el('div', { class: 'lav-macchine', 'aria-hidden': 'true' }, macchina(), macchina()),
 };

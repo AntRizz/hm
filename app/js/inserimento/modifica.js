@@ -75,6 +75,7 @@ export async function apriModifica(prodottoId) {
     ].flat().filter(Boolean),
     azioni: [nota, pulsante({ testo: 'Salva', tipo: 'primario', largo: true, onClick: salva })],
   });
+  aspetto?.elementi.forEach((s) => s.scopri());
   confermaConInvio(nome.campo, salva);
   const esito = await f.chiuso;
   smetti();

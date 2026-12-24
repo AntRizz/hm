@@ -1,5 +1,5 @@
 // Primo avvio: il nome della casa, che si può saltare (AVV-2, AVV-3).
-import { impostaCasa } from '../dati.js';
+import { avviato, impostaCasa, osserva } from '../dati.js';
 import { campoTesto, pulsante } from '../ui.js';
 import { apriModulo, confermaConInvio } from './foglio.js';
 
@@ -11,6 +11,9 @@ export async function apriPrimoAvvio() {
     azioni: [pulsante({ testo: 'Salva', tipo: 'primario', largo: true, onClick: salva }), pulsante({ testo: 'Salta', tipo: 'testo', largo: true, onClick: () => f.chiudi() })],
   });
   confermaConInvio(nome.campo, salva);
-  // Chiudere in qualsiasi modo vale saltare
-  impostaCasa(await f.chiuso ?? '');
+  // Un'altra finestra può aver già risposto: qui non c'è più niente da chiedere, e il nome scelto là resta
+  const smetti = osserva(() => avviato() && f.chiudi());
+  const scritto = await f.chiuso;
+  smetti();
+  if (!avviato()) impostaCasa(scritto ?? ''); // chiudere in qualsiasi modo vale saltare
 }

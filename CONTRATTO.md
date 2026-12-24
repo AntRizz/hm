@@ -67,6 +67,7 @@ section.luogo.luogo--<id>
   div.striscia                    72 px: pulsante "Aggiungi prodotto", oppure comandi del prodotto selezionato
 ```
 - `SCENA` esportata da `scene/<luogo>.js`: `{ invito: {titolo, testo}, sopra?: () => Element, sotto?: () => Element }`. La scena dipinge con CSS su queste classi, sempre sotto `.luogo--<id>`; geometria della griglia, scorrimento e trascinamento sono di `griglia.css`. `sopra` + `sotto` insieme al massimo 32 px a 360 px di larghezza. Tutto simmetrico (STI-1).
+- `griglia.css` definisce su `.mobile` le misure comuni `--nomi`, `--piano`, `--fianco` e la posizione dell'invito: le scene le cambiano solo dove serve, senza ripeterle.
 - `disponi(luogo, prodotti)` in `disposizione.js` dà le mensole con le zone, già completate fino a 4.
 - Zona di consumo: `luogoDi(luogo).consumo` = `tavola` (forchetta e coltello) o `casa`.
 - Quando la striscia mostra i comandi del prodotto selezionato, `document.body` ha la classe `striscia-in-uso`: l'avviso "Annulla" si alza.
@@ -80,7 +81,7 @@ section.luogo.luogo--<id>
 
 ## Prove
 
-`test/aiuto.mjs`: `apriHM({dati, pannello, schermo})`, `dito(pagina)` (tocchi veri), `datiSalvati`, `centro`, `pausa`. Ogni `test()` porta nel nome i codici di prova e requisito (es. `T3 CON-4: …`). Ogni file deve finire in circa un minuto: un browser per file, più prove in parallelo dove si può. `errori` della pagina deve restare vuoto.
+`test/aiuto.mjs`: `apriHM({dati, pannello, schermo})`, `dito(pagina)` (tocchi veri), `datiSalvati`, `centro`, `pausa`. Ogni `test()` porta nel nome i codici di prova e requisito (es. `T3 CON-4: …`). Ogni file deve finire in circa un minuto: un browser per file, più prove in parallelo dove si può. `errori` della pagina deve restare vuoto. `HM_APP=<cartella>` prova un'altra copia dell'app, per esempio quella pubblicata.
 
 ## Consegna di ogni thread
 

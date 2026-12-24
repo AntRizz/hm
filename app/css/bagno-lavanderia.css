@@ -2,21 +2,16 @@
    La parete è dipinta sulle mensole e scorre con loro, come spostando lo sguardo; cornice, lampada e macchine restano ferme.
    Niente filtri né ombre sfocate sul nastro: solo gradienti, disegnati una volta (QUA-5). */
 
-:is(.luogo--bagno, .luogo--lavanderia) .mobile { --piano: 8px; --fianco: 4px; --alto-sopra: 8px; --alto-sotto: 24px; --sbalzo: 4px; }
+:is(.luogo--bagno, .luogo--lavanderia) .mobile { --alto-sopra: 8px; --alto-sotto: 24px; --sbalzo: 4px; }
 /* Schermi bassi: stessa soglia di griglia.css */
 @container luogo (max-height: 495px) { :is(.luogo--bagno, .luogo--lavanderia) .mobile { --piano: 4px; --alto-sotto: 20px; --sbalzo: 0px; } }
-@media (min-width: 700px) and (min-height: 700px) { :is(.luogo--bagno, .luogo--lavanderia) .mobile { --piano: 12px; --fianco: 12px; --alto-sopra: 16px; --alto-sotto: 48px; } }
+@media (min-width: 700px) and (min-height: 700px) { :is(.luogo--bagno, .luogo--lavanderia) .mobile { --alto-sopra: 16px; --alto-sotto: 48px; } }
 
-:is(.luogo--bagno, .luogo--lavanderia) .mobile { padding-inline: var(--fianco); box-shadow: 0 8px 24px rgb(74 50 28 / .12); }
-:is(.luogo--bagno, .luogo--lavanderia) .mensola__piano { height: var(--piano); position: relative; }
+:is(.luogo--bagno, .luogo--lavanderia) .mobile { box-shadow: 0 8px 24px rgb(74 50 28 / .12); }
 
-/* Luogo vuoto (DES-10): il testo sta nel vano tra la prima e la seconda mensola, come in Frigorifero e Dispensa */
-:is(.luogo--bagno, .luogo--lavanderia) .invito { --nomi: 3.25rem; inset: calc(var(--riga) - var(--nomi)) 0 auto; height: calc(var(--riga) - var(--piano)); padding: 0 var(--s4); gap: 4px; }
-@container luogo (max-height: 495px) { :is(.luogo--bagno, .luogo--lavanderia) .invito { --nomi: 2.125rem; } }
-@media (min-width: 700px) { :is(.luogo--bagno, .luogo--lavanderia) .invito { --nomi: 4rem; } }
-:is(.luogo--bagno, .luogo--lavanderia) .invito p { color: var(--tenue); text-wrap: balance; }
-
-/* ---------- Bagno ---------- */
+/* ---------- Bagno: montanti cromati sottili ---------- */
+.luogo--bagno .mobile { --fianco: 4px; }
+@media (min-width: 700px) { .luogo--bagno .mobile { --fianco: 12px; } }
 .luogo--bagno {
   --parete: #f3f8f6; --fuga: #dfe9e6; --cromo: #a9b7b9; --cromo-luce: #fbfdfd; --cromo-ombra: #869698;
 }
@@ -65,9 +60,7 @@
   background: linear-gradient(rgb(40 70 66 / .18), transparent 25%), linear-gradient(transparent 62%, #8db3ab 62% 74%, transparent 74%), linear-gradient(90deg, #e9f1ee, #fff 12% 88%, #e9f1ee); }
 
 /* ---------- Lavanderia ---------- */
-.luogo--lavanderia .mobile { --fianco: 8px; }
 .luogo--lavanderia { --parete: #e6f0f0; --metallo: #fbfcfc; --metallo-ombra: #9fb1b5; }
-@media (min-width: 700px) and (min-height: 700px) { .luogo--lavanderia .mobile { --fianco: 16px; } }
 .luogo--lavanderia .mobile {
   --foro: radial-gradient(circle, #8fa1a7 0 1.5px, transparent 2px);
   --montante: linear-gradient(90deg, var(--metallo-ombra) 1px, var(--metallo) 1px calc(100% - 1px), var(--metallo-ombra) calc(100% - 1px));

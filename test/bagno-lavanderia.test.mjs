@@ -120,7 +120,7 @@ test('T57 DES-10: luogo vuoto con invito leggibile, dentro un vano e senza copri
   await perOgni(vuota, async (luogo, _, dove) => {
     const invito = pagina.locator(`.luogo--${luogo} .invito`);
     assert.equal(await invito.locator('h2').textContent(), TITOLI[luogo]);
-    assert.equal(await invito.locator('p').textContent(), 'Aggiungi il primo prodotto: lo vedrai qui.');
+    assert.equal(await invito.locator('p').textContent(), 'Aggiungi il primo prodotto.');
     const [h2] = await riquadri(pagina, `.luogo--${luogo} .invito h2`);
     const [p] = await riquadri(pagina, `.luogo--${luogo} .invito p`);
     const [v] = await riquadri(pagina, `.luogo--${luogo} .vista`);

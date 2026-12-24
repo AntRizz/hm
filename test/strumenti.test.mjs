@@ -51,6 +51,7 @@ const testoDi = (hm, funzione) => hm.pagina.evaluate(`import('${hm.url}js/format
 async function incolla(hm, testo) {
   await impostazioni(hm.pagina); await premi(hm.pagina, /Importa un testo/);
   await hm.pagina.getByLabel('Testo ricevuto').fill(testo); await premi(hm.pagina, 'Continua');
+  await pausa(320); // "Importa" compare dov'era "Continua": un colpo subito dopo, nello stesso punto, è un doppio tocco e viene ignorato
 }
 async function scaricato(p, azione) { const [d] = await Promise.all([p.waitForEvent('download'), azione()]); const via = join(temp, d.suggestedFilename()); await d.saveAs(via); return via; }
 async function ricarica(hm, nome, contenuto) {

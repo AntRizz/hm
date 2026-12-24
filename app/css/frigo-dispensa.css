@@ -2,18 +2,17 @@
    Solo gradienti e bordi, niente filter: il nastro scorre senza costi (QUA-5).
    I nomi stanno sempre su fondi chiari: --accento chiede luminanza >= .85 per arrivare a 4,5:1 (STI-11). */
 
-.luogo--frigorifero, .luogo--dispensa { --piano: 8px; --fianco: 8px; --cima: 16px; --base: 8px; }
-@media (min-width: 700px) { .luogo--frigorifero, .luogo--dispensa { --piano: 12px; --fianco: 16px; --cima: 24px; --base: 16px; } }
-:is(.luogo--frigorifero, .luogo--dispensa) .mobile { padding-inline: var(--fianco); }
+:is(.luogo--frigorifero, .luogo--dispensa) .mobile { --cima: 16px; --base: 8px; }
+@media (min-width: 700px) { :is(.luogo--frigorifero, .luogo--dispensa) .mobile { --cima: 24px; --base: 16px; } }
 :is(.luogo--frigorifero, .luogo--dispensa) .mensola { isolation: isolate; }
-:is(.luogo--frigorifero, .luogo--dispensa) .mensola__piano { height: var(--piano); flex: none; position: relative; }
 
 /* ---------- Frigorifero ---------- */
 .luogo--frigorifero {
   --scocca: #fdfdfc; --scocca-ombra: #eef0ee; --guarnizione: #b4bcbe;
-  --interno: #f5f9f9; --parete: #dde7ea; --vetro: #a9c8cd; --g1: calc(var(--fianco) - 3px); --g2: calc(var(--fianco) - 1px); /* guarnizione: 2px fra scocca e interno */
+  --interno: #f5f9f9; --parete: #dde7ea; --vetro: #a9c8cd;
 }
 .luogo--frigorifero .mobile {
+  --g1: calc(var(--fianco) - 3px); --g2: calc(var(--fianco) - 1px); /* guarnizione: 2px fra scocca e interno */
   border-radius: 20px 20px 12px 12px;
   /* da fuori a dentro: scocca, guarnizione, bordo interno */
   background:
@@ -100,11 +99,5 @@
   box-shadow: 0 2px 4px rgb(90 58 28 / .22);
 }
 
-/* ---------- Luogo vuoto (DES-10): il testo sta nel vano fra la prima e la seconda mensola, senza riquadri ---------- */
-:is(.luogo--frigorifero, .luogo--dispensa) .invito { --nomi: 3.25rem; inset: calc(var(--riga) - var(--nomi)) 0 auto; height: calc(var(--riga) - var(--piano)); padding: 0 var(--s4); gap: 4px; }
-/* --nomi ripete l'altezza di .mensola__nomi in griglia.css */
-@media (min-width: 700px) { :is(.luogo--frigorifero, .luogo--dispensa) .invito { --nomi: 4rem; } }
-@container luogo (max-height: 495px) { :is(.luogo--frigorifero, .luogo--dispensa) .invito { --nomi: 2.125rem; } }
-:is(.luogo--frigorifero, .luogo--dispensa) .invito p { color: var(--tenue); text-wrap: balance; }
 .luogo--dispensa .invito > * { background: var(--fondale); box-shadow: 0 0 4px 4px var(--fondale); } /* le doghe non passano dietro il testo */
 .luogo--dispensa .invito h2 { position: relative; }

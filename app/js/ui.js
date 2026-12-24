@@ -53,7 +53,7 @@ export function contatore({ valore = 1, min = 1, max = 999, etichetta = 'Quantit
     if (n !== prima) onCambia?.(n);
   }
   campo.addEventListener('focus', () => modificabile && campo.select());
-  campo.addEventListener('input', () => { campo.value = campo.value.replace(/\D/g, ''); if (campo.value && +campo.value >= min && +campo.value <= max && +campo.value !== n) { n = +campo.value; meno.disabled = n <= min; piu.disabled = n >= max; onCambia?.(n); } });
+  campo.addEventListener('input', () => { campo.value = campo.value.trim().split(/\D/)[0]; if (campo.value && +campo.value >= min && +campo.value <= max && +campo.value !== n) { n = +campo.value; meno.disabled = n <= min; piu.disabled = n >= max; onCambia?.(n); } });
   campo.addEventListener('blur', () => cambia(campo.value === '' ? n : campo.value));
   campo.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); campo.blur(); } });
   mostra();
@@ -63,6 +63,8 @@ export function contatore({ valore = 1, min = 1, max = 999, etichetta = 'Quantit
 }
 
 let contaId = 0;
+let ultimoTocco = { x: 0, y: 0 };
+addEventListener('click', (ev) => { if (ev.detail > 0) ultimoTocco = { x: ev.clientX, y: ev.clientY }; }, true);
 /** Campo di testo con etichetta. Restituisce il contenitore; .campo è l'input o la textarea, .errore('…') mostra un errore. */
 export function campoTesto({ etichetta, valore = '', righe = 0, aiuto, ...attributi }) {
   const id = `campo-${++contaId}`;
@@ -97,11 +99,16 @@ export function apriFoglio({ titolo, contenuto, azioni = [], alto = false, class
   }
   d.addEventListener('cancel', (ev) => { ev.preventDefault(); chiudi(); });
   d.addEventListener('close', () => { if (!finito) { finito = true; salvaAvviso(d); d.remove(); risolvi(undefined); } });
+  // Il secondo colpo di un doppio tocco cade sul foglio appena aperto, nello stesso punto: non deve chiuderlo né premere un suo pulsante
+  const nato = performance.now(); const { x, y } = ultimoTocco;
+  d.addEventListener('click', (ev) => { if (ev.detail > 0 && ev.timeStamp - nato < 300 && Math.hypot(ev.clientX - x, ev.clientY - y) < 32) { ev.preventDefault(); ev.stopPropagation(); } }, true);
   let giu = null;
   d.addEventListener('pointerdown', (ev) => { giu = ev.target; });
   d.addEventListener('click', (ev) => { if (ev.target === d && giu === d) chiudi(); });
   document.body.append(d);
   d.showModal();
+  // Un "Annulla" ancora aperto nel pannello resta raggiungibile sopra il foglio (CON-9)
+  if (avvisoCorrente?.elemento.parentElement === document.body) mettiAvviso(d);
   if (!d.querySelector('[autofocus]')) d.querySelector('h2').focus({ preventScroll: true });
   const foglio = { elemento: d, corpo, chiudi, chiuso };
   seguiTastiera(foglio);
@@ -147,24 +154,28 @@ function salvaAvviso(foglio) {
   if (!e || !foglio.contains(e)) return;
   // Un foglio modale rende inerte il resto della pagina: l'avviso va in quello ancora aperto, se c'è.
   const aperti = [...document.querySelectorAll('dialog[open]')].filter((d) => d !== foglio);
-  (aperti.at(-1) ?? document.body).append(e);
-  e.showPopover?.();
+  mettiAvviso(aperti.at(-1) ?? document.body);
+}
+function mettiAvviso(dentro) {
+  dentro.append(avvisoCorrente.elemento);
+  avvisoCorrente.elemento.showPopover?.();
 }
 /**
  * Avviso breve in basso, uno alla volta. Con azione resta 5 secondi (CON-9), altrimenti 3.
  * Restituisce {chiudi}. Si vede anche sopra i fogli aperti.
  */
 export function avviso(testo, { azione, onAzione, durata = azione ? 5000 : 3000, errore = false } = {}) {
-  // Un errore (es. memoria piena) non viene coperto dall'avviso dell'azione che lo ha causato.
-  if (avvisoCorrente?.errore && !errore) return { chiudi() {} };
+  // Un errore (es. memoria piena) non viene coperto dall'avviso dell'azione che lo ha appena causato; dalle azioni successive sì.
+  if (avvisoCorrente?.errore && !errore && performance.now() - avvisoCorrente.nato < 500) return { chiudi() {} };
   avvisoCorrente?.chiudi();
   const e = el('div', { class: `avviso${errore ? ' avviso--errore' : ''}`, role: errore ? 'alert' : 'status', popover: 'manual' }, el('span', { testo }),
     azione && el('button', { type: 'button', class: 'avviso__azione', testo: azione, onClick: () => { a.chiudi(); onAzione?.(); } }));
+  if (!azione) e.addEventListener('click', () => a.chiudi()); // libera subito il pulsante che copre
   const aperti = document.querySelectorAll('dialog[open]');
   (aperti[aperti.length - 1] ?? document.body).append(e);
   e.showPopover?.();
   const tempo = setTimeout(() => a.chiudi(), durata);
-  const a = { elemento: e, errore, chiudi() { clearTimeout(tempo); e.remove(); if (avvisoCorrente === a) avvisoCorrente = null; } };
+  const a = { elemento: e, errore, nato: performance.now(), chiudi() { clearTimeout(tempo); e.remove(); if (avvisoCorrente === a) avvisoCorrente = null; } };
   avvisoCorrente = a;
   return a;
 }

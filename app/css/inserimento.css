@@ -4,7 +4,10 @@
 
 /* Catalogo: ricerca, luoghi e categorie fermi, scorre solo l'elenco */
 .catalogo .foglio__corpo { padding: 0; gap: 0; overflow: hidden; }
-@media (max-width: 699px) { .catalogo .avviso { bottom: calc(var(--s4) + var(--sotto) + var(--tastiera, 0px)); } }
+@media (max-width: 699px) {
+  .modulo--modifica .avviso { bottom: calc(96px + var(--sotto) + var(--tastiera, 0px)); } /* sopra "Metti in lista", senza toccare "Salva" */
+  .catalogo .avviso { bottom: calc(var(--s4) + var(--sotto) + var(--tastiera, 0px)); }
+}
 .cerca { flex: none; position: relative; display: flex; gap: var(--s2); padding: var(--s1) var(--margine) var(--s2); }
 .cerca .campo { flex: 1; }
 .cerca .campo__etichetta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -63,8 +66,6 @@
 @media (min-width: 700px) {
   .scelta--forma .scelta__opzioni, .scelta--colore .scelta__opzioni, .scelta--simbolo .scelta__opzioni { flex-wrap: wrap; }
 }
-
-/* DES-8: anche il numero è toccabile */
 
 /* Passo della quantità */
 .modulo--quantita .foglio__corpo { align-items: center; padding-bottom: var(--s3); }

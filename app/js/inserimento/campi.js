@@ -17,6 +17,11 @@ export function scelta({ etichetta, titolo = false, classe, opzioni, valore, onC
     el('div', { class: 'scelta__opzioni' }, opzioni.map((o) => el('label', { class: 'opzione' },
       el('input', { type: 'radio', name: gruppo, value: o.id, 'aria-label': o.nome, checked: o.id === valore, onChange: () => { valore = o.id; onCambia?.(valore); } }), o.contenuto))));
   Object.defineProperty(e, 'valore', { get: () => valore });
+  /** Nelle file che scorrono di lato, porta in vista l'opzione scelta. Da chiamare a foglio aperto. */
+  e.scopri = () => {
+    const fila = e.lastChild; const o = fila.querySelector(':checked')?.parentElement;
+    if (o) fila.scrollLeft = o.offsetLeft - fila.offsetLeft - (fila.clientWidth - o.offsetWidth) / 2;
+  };
   return e;
 }
 

@@ -9,9 +9,10 @@ export const TABLET = { width: 1032, height: 1376 };
 /**
  * Apre HM in un contesto nuovo e vuoto.
  * dati: funzione eseguita nella pagina prima dell'uso, riceve il modulo dati.js; es. (d) => { d.aggiungi({catalogoId:'mela-rossa'}, 'frigorifero', 5); }
+ * cartella: app/ o, per provare una versione pubblicata, HM_APP=<cartella>.
  * → {pagina, contesto, browser, url, errori, chiudi}
  */
-export async function apriHM({ schermo = TELEFONO, dati, primoAvvio = false, cartella = 'app', contesto: opzioni = {}, pannello } = {}) {
+export async function apriHM({ schermo = TELEFONO, dati, primoAvvio = false, cartella = process.env.HM_APP ?? 'app', contesto: opzioni = {}, pannello } = {}) {
   const server = await avviaServer(0, cartella);
   const browser = await chromium.launch();
   const contesto = await browser.newContext({ viewport: schermo, hasTouch: true, isMobile: true, deviceScaleFactor: 2, locale: 'it-IT', serviceWorkers: 'block', ...opzioni });
@@ -52,6 +53,13 @@ export async function dito(pagina) {
     async su() { await invia('touchEnd'); },
     async annulla() { await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] }); },
   };
+}
+/** Tocca un elemento con il dito, nel punto in cui si trova quando è fermo. d: dito(). */
+export async function tocca(d, loc) {
+  await loc.waitFor(); await loc.scrollIntoViewIfNeeded();
+  let prima; let ora = await loc.boundingBox();
+  do { prima = ora; await pausa(50); ora = await loc.boundingBox(); } while (JSON.stringify(prima) !== JSON.stringify(ora));
+  await d.giu(ora.x + ora.width / 2, ora.y + ora.height / 2); await d.su();
 }
 export const centro = async (loc) => { const r = await loc.boundingBox(); return [r.x + r.width / 2, r.y + r.height / 2]; };
 export const pausa = (ms) => new Promise((r) => setTimeout(r, ms));

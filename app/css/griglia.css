@@ -1,6 +1,9 @@
 /* Geometria della griglia, selezione e zona di consumo. I mobili li dipingono le scene. */
 .luogo { display: flex; flex-direction: column; }
 .spazio { flex: 1; min-height: 0; position: relative; padding: 0 var(--margine); display: flex; align-items: center; justify-content: center; container: luogo / size; }
+/* Misure comuni ai 4 mobili: --nomi altezza dei nomi, --piano spessore della mensola, --fianco larghezza dei fianchi */
+.mobile { --nomi: 3.25rem; --piano: 8px; --fianco: 8px; padding-inline: var(--fianco); }
+@media (min-width: 700px) { .mobile { --nomi: 4rem; --piano: 12px; --fianco: 16px; } }
 /* Sul tablet la larghezza segue l'altezza, così le celle restano proporzionate (QUA-3) */
 .mobile { flex: none; width: round(down, min(100%, 90cqh), 8px); display: flex; flex-direction: column; position: relative; }
 
@@ -9,8 +12,8 @@
 .nastro { will-change: transform; }
 .mensola { height: var(--riga); display: flex; flex-direction: column; position: relative; }
 .mensola__posti { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 100%; }
-.mensola__piano { flex: none; height: 4px; }
-.mensola__nomi { flex: none; height: 3.25rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: var(--t-piccolo); line-height: 1rem; }
+.mensola__piano { flex: none; height: var(--piano); position: relative; }
+.mensola__nomi { flex: none; height: var(--nomi); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: var(--t-piccolo); line-height: 1rem; }
 
 .posto { position: relative; display: flex; align-items: flex-end; justify-content: center; touch-action: none; -webkit-touch-callout: none; }
 .posto:focus-visible { outline-offset: -4px; border-radius: var(--s3); }
@@ -28,14 +31,17 @@
 
 /* Schermi bassi: il numero sale accanto al disegno e lascia più posto alle illustrazioni */
 @container luogo (max-height: 495px) {
-  .mensola__nomi { height: 2.125rem; }
+  .mobile { --nomi: 2.25rem; }
   .targa__quantita { position: absolute; right: 4px; bottom: calc(100% + 8px); min-width: 20px; padding: 0 4px; border-radius: 10px; line-height: 20px; background: var(--carta); pointer-events: none; }
 }
 @media (min-width: 700px) {
-  .mensola__nomi { height: 4rem; font-size: var(--t-base); line-height: 1.25rem; }
+  @container luogo (max-height: 495px) { .mobile { --nomi: 2.75rem; } }
+  .mensola__nomi { font-size: var(--t-base); line-height: 1.25rem; }
 }
 
-.invito { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s2); padding: var(--s4); text-align: center; pointer-events: none; }
+/* Luogo vuoto (DES-10): il testo sta nel vano tra la prima e la seconda mensola */
+.invito { position: absolute; inset: calc(var(--riga) - var(--nomi)) 0 auto; height: calc(var(--riga) - var(--piano)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s1); padding: 0 var(--s4); text-align: center; pointer-events: none; }
+.invito p { color: var(--tenue); text-wrap: balance; }
 
 /* Dove siamo nell'elenco: sta nel margine, compare solo con più di 4 mensole */
 .posizione { position: absolute; width: 4px; border-radius: 2px; background: var(--linea); pointer-events: none; }

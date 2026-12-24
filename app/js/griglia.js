@@ -196,7 +196,7 @@ export function creaPannelloLuogo(luogo, scena) {
     posizione.hidden = righe.length <= MENSOLE_VISIBILI;
     if (!posizione.hidden) {
       const v = vista.getBoundingClientRect(); const m = mobile.getBoundingClientRect(); const s = spazio.getBoundingClientRect();
-      Object.assign(posizione.style, { top: `${v.top - s.top}px`, height: `${v.height}px`, left: `${m.right - s.left + 6}px` });
+      Object.assign(posizione.style, { top: `${v.top - s.top}px`, height: `${v.height}px`, left: `${m.right - s.left + 8}px` });
       cursore.style.height = `${v.height * MENSOLE_VISIBILI / righe.length}px`;
     }
   }

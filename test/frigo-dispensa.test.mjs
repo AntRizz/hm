@@ -115,7 +115,7 @@ describe('Frigorifero e Dispensa', () => {
         const p = await apri(vuota, luogo, s);
         const invito = p.locator(`.luogo--${luogo} .invito`);
         assert.equal(await invito.locator('h2').textContent(), INVITI[luogo]);
-        assert.equal(await invito.locator('p').textContent(), 'Aggiungi il primo prodotto: lo vedrai qui.');
+        assert.equal(await invito.locator('p').textContent(), 'Aggiungi il primo prodotto.');
         const { testi, piani } = await p.evaluate((l) => {
           const lati = (e) => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(); return [r.top, r.bottom, (r.left + r.right) / 2 - innerWidth / 2]; };
           return { testi: [...document.querySelectorAll(`.luogo--${l} .invito > *`)].map(lati), piani: [...document.querySelectorAll(`.luogo--${l} .mensola__piano`)].map((e) => { const r = e.getBoundingClientRect(); return [r.top, r.bottom]; }) };
