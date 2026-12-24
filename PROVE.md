@@ -72,3 +72,4 @@ T1-T33 vengono dalla specifica; da T34 in poi sono aggiunte, almeno una per ogni
 | T66 | 200 prodotti, processore rallentato 4 volte | Apro HM | Primo pannello entro 2 secondi | QUA-4 |
 | T67 | 50 prodotti nello stesso luogo, processore rallentato 4 volte | Trascino e scorro | Fotogrammi regolari | QUA-5 |
 | T68 | Impostazioni | Cambio nome della casa; cancello tutto | Nome aggiornato; dopo la conferma l'app è vuota | Decisione di Anto 15 |
+| T69 | Tre prodotti finiti in luoghi diversi | Apro la Lista | Leggo il nome di ognuno, divisi per luogo | LIS-2 |
