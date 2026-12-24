@@ -1,0 +1,86 @@
+/* Scene Bagno e Lavanderia (PAN-4, PAN-5, DES-4, STI-1). Solo pittura: la geometria della griglia sta in griglia.css.
+   La parete è dipinta sulle mensole e scorre con loro, come spostando lo sguardo; cornice, lampada e macchine restano ferme.
+   Niente filtri né ombre sfocate sul nastro: solo gradienti, disegnati una volta (QUA-5). */
+
+:is(.luogo--bagno, .luogo--lavanderia) .mobile { --alto-sopra: 8px; --alto-sotto: 24px; --sbalzo: 4px; }
+/* Schermi bassi: stessa soglia di griglia.css */
+@container luogo (max-height: 495px) { :is(.luogo--bagno, .luogo--lavanderia) .mobile { --piano: 4px; --alto-sotto: 20px; --sbalzo: 0px; } }
+@media (min-width: 700px) and (min-height: 700px) { :is(.luogo--bagno, .luogo--lavanderia) .mobile { --alto-sopra: 16px; --alto-sotto: 48px; } }
+
+:is(.luogo--bagno, .luogo--lavanderia) .mobile { box-shadow: 0 8px 24px rgb(74 50 28 / .12); }
+
+/* ---------- Bagno: montanti cromati sottili ---------- */
+.luogo--bagno .mobile { --fianco: 4px; }
+@media (min-width: 700px) { .luogo--bagno .mobile { --fianco: 12px; } }
+.luogo--bagno {
+  --parete: #f3f8f6; --fuga: #dfe9e6; --cromo: #a9b7b9; --cromo-luce: #fbfdfd; --cromo-ombra: #869698;
+}
+.luogo--bagno .mobile {
+  border-radius: var(--s2);
+  background:
+    linear-gradient(90deg, var(--cromo), var(--cromo-luce) 40%, var(--cromo)) left / var(--fianco) 100% no-repeat,
+    linear-gradient(270deg, var(--cromo), var(--cromo-luce) 40%, var(--cromo)) right / var(--fianco) 100% no-repeat,
+    var(--parete);
+}
+/* Piastrelle: larghe una cella. Dietro i nomi la fuga verticale cade tra una cella e l'altra, dietro i disegni al centro,
+   dove il prodotto la copre: nessuna fuga attraversa un testo. */
+.luogo--bagno :is(.mensola__posti, .mensola__nomi) {
+  --verticale: linear-gradient(90deg, transparent calc(50% - 1px), var(--fuga) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+}
+.luogo--bagno .mensola__posti { background: var(--verticale) 0 0 / 25% 100%, var(--parete); }
+.luogo--bagno .mensola__nomi {
+  background:
+    linear-gradient(rgb(60 100 96 / .12), transparent) 0 0 / 100% 8px no-repeat,
+    linear-gradient(var(--fuga), var(--fuga)) 0 100% / 100% 2px no-repeat,
+    var(--verticale) 16.6667% 0 / 25% 100%, var(--parete);
+}
+/* Sul tablet la zona dei disegni è alta: tre file di piastrelle sfalsate */
+@media (min-width: 700px) and (min-height: 700px) {
+  .luogo--bagno .mensola__posti {
+    background: linear-gradient(transparent calc(100% - 2px), var(--fuga) 0) 0 0 / 100% 33.3333%,
+      var(--verticale) 0 0 / 25% 33.3333% repeat-x, var(--verticale) 16.6667% 50% / 25% 33.3333% repeat-x, var(--verticale) 0 100% / 25% 33.3333% repeat-x, var(--parete);
+  }
+}
+/* Le fughe sfumano dietro l'invito, senza riquadro */
+.luogo--bagno .invito { background: radial-gradient(closest-side, var(--parete) 70%, transparent); }
+/* Mensola in vetro: faccia superiore chiara, bordo verde acqua */
+.luogo--bagno .mensola__piano { background: linear-gradient(#e4f3ef, #c3e0d9 40%, #8fbcb3 75%, #75a89f); }
+/* Staffe cromate, simmetriche */
+.luogo--bagno .mensola__piano::after {
+  content: ''; position: absolute; inset: -2px 0 calc(-1 * var(--sbalzo));
+  background: linear-gradient(90deg, var(--cromo-ombra), var(--cromo-luce) 50%, var(--cromo-ombra)) 0 0 / 8px 100% no-repeat,
+    linear-gradient(90deg, var(--cromo-ombra), var(--cromo-luce) 50%, var(--cromo-ombra)) 100% 0 / 8px 100% no-repeat;
+}
+.bagno-lampada { flex: none; height: var(--alto-sopra); margin-inline: calc(-1 * var(--fianco)); border-radius: var(--s2) var(--s2) 0 0;
+  background: linear-gradient(var(--cromo), var(--cromo-luce) 40%, var(--cromo-ombra)); }
+.bagno-asta { flex: none; height: var(--alto-sotto); margin-inline: calc(-1 * var(--fianco)); padding-bottom: var(--s2); border-radius: 0 0 var(--s2) var(--s2); display: grid; grid-template-columns: 1fr 1fr; justify-items: center;
+  background: linear-gradient(var(--cromo), var(--cromo-luce) 40%, var(--cromo-ombra)) 0 0 / 100% 4px no-repeat,
+    linear-gradient(var(--cromo), var(--cromo-luce) 40%, var(--cromo-ombra)) 0 100% / 100% 4px no-repeat; }
+.bagno-telo { width: 60%; border-radius: 1px 1px 3px 3px; box-shadow: 0 1px 2px rgb(40 70 66 / .3);
+  background: linear-gradient(rgb(40 70 66 / .18), transparent 25%), linear-gradient(transparent 62%, #8db3ab 62% 74%, transparent 74%), linear-gradient(90deg, #e9f1ee, #fff 12% 88%, #e9f1ee); }
+
+/* ---------- Lavanderia ---------- */
+.luogo--lavanderia { --parete: #e6f0f0; --metallo: #fbfcfc; --metallo-ombra: #9fb1b5; }
+.luogo--lavanderia .mobile {
+  --foro: radial-gradient(circle, #8fa1a7 0 1.5px, transparent 2px);
+  --montante: linear-gradient(90deg, var(--metallo-ombra) 1px, var(--metallo) 1px calc(100% - 1px), var(--metallo-ombra) calc(100% - 1px));
+  background:
+    var(--foro) left / var(--fianco) 12px repeat-y, var(--foro) right / var(--fianco) 12px repeat-y,
+    var(--montante) left / var(--fianco) 100% no-repeat, var(--montante) right / var(--fianco) 100% no-repeat,
+    var(--parete);
+}
+.luogo--lavanderia .mensola { background: var(--parete); }
+.luogo--lavanderia .mensola__nomi { background: linear-gradient(rgb(50 80 92 / .12), transparent) 0 0 / 100% 8px no-repeat; }
+/* Ripiano a filo: due fili orizzontali uniti da fili verticali */
+.luogo--lavanderia .mensola__piano {
+  background:
+    linear-gradient(#fff, #869a9f) 0 0 / 100% 4px no-repeat, linear-gradient(#e9eff0, #869a9f) 0 100% / 100% 2px no-repeat,
+    linear-gradient(90deg, transparent calc(50% - 1px), #9fb1b5 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) 0 0 / 2.5% 100%;
+}
+.lav-traversa { flex: none; height: var(--alto-sopra); margin-inline: calc(-1 * var(--fianco)); border-radius: 4px 4px 0 0; background: linear-gradient(#c3cfd3, #fff 40%, #dfe6e9 75%, var(--metallo-ombra)); }
+.lav-macchine { flex: none; height: var(--alto-sotto); margin-inline: calc(-1 * var(--fianco)); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.lav-macchina { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--s3); border-radius: 4px 4px 0 0; background: linear-gradient(#fff, #f3f6f7); border: 1px solid #b4c1c6; border-bottom-color: #dbe2e4; }
+.lav-macchina:last-child { flex-direction: row-reverse; }
+.lav-cassetto { width: 28%; height: 50%; border-radius: 2px; box-shadow: inset 0 0 0 1px #b9c5c9; }
+.lav-manopola { flex: none; width: calc(var(--alto-sotto) * .6); height: calc(var(--alto-sotto) * .6); border-radius: 50%; background: linear-gradient(#8a9ba1, #8a9ba1) 50% 12% / 2px 32% no-repeat, linear-gradient(#fdfefe, #cfd9dc); box-shadow: 0 0 0 1px #9aabb1, 0 1px 2px rgb(40 60 70 / .25); }
+.lav-schermo { width: 24%; height: 50%; border-radius: 2px; background: linear-gradient(#7f959d, #64797f); }
