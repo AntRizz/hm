@@ -19,6 +19,18 @@
 15. Impostazioni: "Cambia nome della casa" e "Cancella tutti i dati", con conferma.
 16. Niente scadenze, notifiche, distinzione tra buttato e mangiato. Requisiti [P] tutti approvati.
 
+## Prese da Anto dopo la pubblicazione (25/12/2026)
+
+1. **Nome**: Home Management; HM è l'abbreviazione. Indirizzo, dati salvati e codice HM dei messaggi non cambiano.
+2. **Guida** (`app/js/guida.js`): suggerimenti sopra l'app vera, 7 passi, testi dettati da Anto; "Salta" sempre visibile; la vede da sola solo chi parte da zero, poi è in Impostazioni. Se l'app è vuota mostra un latte di esempio che non entra nei dati.
+3. **APK** per installare senza pagina web. Tutto il resto dell'app resta uguale.
+
+## APK (`android/`, `scripts/apk.mjs`)
+
+- Una finestra con `app/` dentro, senza permesso di rete e senza librerie. `android/ponte.js` dà alla pagina condivisione, Download, appunti, tastiera e tasto Indietro.
+- Non si aggiorna da solo e non vede i dati della versione web: si passano con la copia di sicurezza.
+- L'indirizzo interno `hm.app.localhost`, il nome del pacchetto e la chiave di firma non devono cambiare: i dati salvati dipendono da questi.
+
 ## Prese dal capo progetto dopo "Parti"
 
 1. **Nessun framework e nessuna compilazione**: meno codice, avvio rapido, facile da mantenere.

@@ -46,6 +46,7 @@ Ogni modulo di pannello restituisce `{ elemento, mostra(), nascondi() }`. `app.j
 - `creaPannelloLista()` in `lista.js` (thread 6).
 - `apriAggiungi({ luogo, perLista = false })`, `apriModifica(prodottoId)`, `apriPrimoAvvio()` in `inserimento.js` (thread 5). Con `perLista: true` il prodotto scelto va in lista con `aggiungiNuovoALista`, non nel luogo.
 - `apriImpostazioni()`, `condividiLista()` in `strumenti.js` (thread 7).
+- `apriGuida()` in `guida.js`; `app.js` le dà il cambio di pannello con `preparaGuida(vaiA)`.
 
 ### Struttura di un luogo
 

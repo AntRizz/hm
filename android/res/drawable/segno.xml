@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Le stesse forme di app/icone/icona.svg. L'icona adattiva mostra i 72/108 centrali: la tela è più grande in proporzione (512 × 1,5). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="768" android:viewportHeight="768">
+  <group android:translateX="128" android:translateY="128">
+    <path android:pathData="M256 116 L388 226 V364 a24 24 0 0 1 -24 24 H148 a24 24 0 0 1 -24 -24 V226 Z"
+        android:fillColor="#faf6f0" android:strokeColor="#faf6f0" android:strokeWidth="28" android:strokeLineJoin="round" />
+    <path android:pathData="M208 204 h96 a12 12 0 0 1 12 12 v10 a12 12 0 0 1 -12 12 h-96 a12 12 0 0 1 -12 -12 v-10 a12 12 0 0 1 12 -12 Z" android:fillColor="#a5553d" />
+    <path android:pathData="M206 250 h100 c18 10 28 26 28 46 v44 a28 28 0 0 1 -28 28 h-100 a28 28 0 0 1 -28 -28 v-44 c0 -20 10 -36 28 -46 Z" android:fillColor="#a5553d" />
+    <path android:pathData="M188 294 h136 v38 h-136 Z" android:fillColor="#faf6f0" />
+  </group>
+</vector>

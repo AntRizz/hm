@@ -2,6 +2,7 @@
 import { avvisoAnnullabile } from './annullabile.js';
 import { cancellaTutto, casa, ciSonoDati, importa, impostaCasa, osserva, prodottiDi, vociLista } from './dati.js';
 import { ErroreFormato, leggiCopia, leggiTesto, riassumi, testoCopia, testoLista, testoScorte } from './formato.js';
+import { apriGuida } from './guida.js';
 import { LUOGHI } from './luoghi.js';
 import { apriFoglio, avviso, campoTesto, conferma, el, icona, plurale, pulsante } from './ui.js';
 
@@ -13,6 +14,7 @@ const contaVoci = (n) => plurale(n, 'voce', 'voci');
 // ---------- impostazioni (STR-1) ----------
 export function apriImpostazioni() {
   const nome = riga('house', 'Cambia nome della casa', cambiaNome);
+  const guida = riga('book-open', 'Guida', async () => { await chiudiTutti(foglio); apriGuida(); });
   const pdf = riga('file-text', 'Esporta PDF', apriPdf);
   const scorte = riga('share-2', 'Condividi le scorte', () => condividi('Condividi le scorte', testoScorte(), contaProdotti(quantiProdotti())));
   const testo = riga('clipboard-paste', 'Importa un testo', () => importaTesto(foglio), 'Scorte o lista ricevute da altri');
@@ -30,7 +32,7 @@ export function apriImpostazioni() {
   aggiorna();
   const foglio = apriFoglio({
     titolo: 'Impostazioni', classe: 'foglio--impostazioni',
-    contenuto: [el('div', { class: 'righe' }, nome), el('section', {}, el('h3', { testo: 'Strumenti' }), el('div', { class: 'righe' }, pdf, scorte, testo, copia, ripristino)), el('div', { class: 'righe' }, cancella), file],
+    contenuto: [el('div', { class: 'righe' }, nome, guida), el('section', {}, el('h3', { testo: 'Strumenti' }), el('div', { class: 'righe' }, pdf, scorte, testo, copia, ripristino)), el('div', { class: 'righe' }, cancella), file],
   });
   foglio.chiuso.then(osserva(aggiorna));
 }

@@ -50,7 +50,7 @@ for (const { luogo, cerca, nome, nota, disegno } of [
 ]) {
   prova(`T32 T1-T11 ${nome}: aggiunto, consumato, finito, in lista, comprato, di nuovo al suo posto`, { primoAvvio: true }, async (m) => {
     const { p } = m;
-    await m.premi('Salta'); await m.chiusi(); // T1
+    await m.premi('Salta'); await p.locator('.guida').getByRole('button', { name: 'Salta' }).click(); await m.chiusi(); // T1
     await m.vai(luogo);
     await m.aggiungi(cerca, nome, 5); // T2
     assert.match(await m.posto(nome).locator('img').getAttribute('src'), new RegExp(`/${disegno}\\.webp$`));
@@ -171,8 +171,9 @@ prova('Due finestre: le modifiche dell’una arrivano all’altra, con un prodot
 prova('AVV-2: due finestre al primo avvio, il nome scritto in una non viene perso chiudendo l’altra', { primoAvvio: true }, async (m, hm) => {
   const altra = await hm.contesto.newPage(); await altra.goto(hm.url);
   const b = await mani(hm, altra); await altra.getByLabel('Nome della casa').waitFor();
-  await hm.pagina.bringToFront(); await tocca(m.d, m.p.getByLabel('Nome della casa')); await m.p.keyboard.type('Casa Blu'); await m.premi('Salva'); await m.chiusi();
-  await b.chiusi();
+  await hm.pagina.bringToFront(); await tocca(m.d, m.p.getByLabel('Nome della casa')); await m.p.keyboard.type('Casa Blu'); await m.premi('Salva');
+  for (const x of [m.p, altra]) { await x.bringToFront(); await x.locator('.guida').getByRole('button', { name: 'Salta' }).click(); }
+  await m.chiusi(); await b.chiusi();
   assert.equal((await datiSalvati(altra)).casa, 'Casa Blu'); assert.equal(await altra.locator('.testata__casa').innerText(), 'Casa Blu');
 });
 

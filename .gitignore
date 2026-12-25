@@ -1,2 +1,7 @@
 node_modules/
 pubblica/
+*.apk
+*.p12
+*.keystore
+*.jks
+password.txt
