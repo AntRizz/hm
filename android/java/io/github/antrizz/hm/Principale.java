@@ -15,6 +15,7 @@ import android.util.Base64;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
@@ -52,8 +53,11 @@ public final class Principale extends Activity {
     fondoBarra = new View(this);
     fondoBarra.setBackgroundColor(0xfffffdfa);
     setContentView(radice);
-    if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
-    else radice.setSystemUiVisibility(radice.getSystemUiVisibility() | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+    if (Build.VERSION.SDK_INT >= 30) {
+      getWindow().setDecorFitsSystemWindows(false);
+      int scure = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS; // icone scure sul fondo chiaro
+      getWindow().getInsetsController().setSystemBarsAppearance(scure, scure);
+    } else radice.setSystemUiVisibility(radice.getSystemUiVisibility() | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
         | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
     radice.setOnApplyWindowInsetsListener((v, i) -> { bordi(i); return i.consumeSystemWindowInsets(); });
     creaVista();
