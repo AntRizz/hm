@@ -10,6 +10,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.SystemClock;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.View;
@@ -44,6 +45,7 @@ public final class Principale extends Activity {
   private View fondoBarra;
   private ValueCallback<Uri[]> attesaFile;
   private int tastiera = 0;
+  private long caduta = 0; // quando il sistema ha chiuso la pagina l'ultima volta
 
   @Override protected void onCreate(Bundle stato) {
     super.onCreate(stato);
@@ -59,7 +61,7 @@ public final class Principale extends Activity {
       getWindow().getInsetsController().setSystemBarsAppearance(scure, scure);
     } else radice.setSystemUiVisibility(radice.getSystemUiVisibility() | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
         | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
-    radice.setOnApplyWindowInsetsListener((v, i) -> { bordi(i); return i.consumeSystemWindowInsets(); });
+    radice.setOnApplyWindowInsetsListener((v, i) -> { bordi(i); return Build.VERSION.SDK_INT >= 30 ? WindowInsets.CONSUMED : i.consumeSystemWindowInsets().consumeDisplayCutout(); });
     creaVista();
     if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::indietro);
   }
@@ -211,10 +213,11 @@ public final class Principale extends Activity {
     @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
       radice.removeView(v);
       v.destroy();
-      creaVista();
+      long ora = SystemClock.elapsedRealtime();
+      if (caduta > 0 && ora - caduta < 60000) finishAndRemoveTask(); else { caduta = ora; creaVista(); } // due volte in un minuto: riaprire non serve
       return true;
     }
   }
 
-  @Override protected void onDestroy() { vista.destroy(); super.onDestroy(); }
+  @Override protected void onDestroy() { if (vista.getParent() != null) vista.destroy(); super.onDestroy(); }
 }
