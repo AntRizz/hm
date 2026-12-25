@@ -37,7 +37,7 @@ test('T12 T58 T64 DAT-1 DAT-2 DAT-5 DES-11 QUA-1: installabile, poi tutto funzio
     const m = await cdp.send('Page.getAppManifest');
     assert.deepEqual(m.errors, []);
     const manifest = JSON.parse(m.data);
-    assert.equal(manifest.name, 'HM'); assert.equal(manifest.display, 'standalone'); assert.equal(manifest.orientation, undefined);
+    assert.equal(manifest.name, 'Home Management'); assert.equal(manifest.display, 'standalone'); assert.equal(manifest.orientation, undefined);
     assert.deepEqual((await cdp.send('Page.getInstallabilityErrors')).installabilityErrors.filter((e) => e.errorId !== 'in-incognito'), []);
     for (const i of [...manifest.icons, { src: 'icone/icona-180.png', sizes: '180x180' }]) {
       const png = readFileSync(join(uno, i.src)); assert.equal(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, i.sizes);

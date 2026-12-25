@@ -66,7 +66,7 @@ test('T1 T34 AVV-1 AVV-2 AVV-3: il nome si scrive, si salta o si chiude', async 
     assert.equal(await p.locator('h1').textContent(), 'Frigorifero');
     await foglio().waitFor(); await pausa(300);
     assert.ok((await foglio().boundingBox()).y > 200, 'il pannello si vede dietro');
-    await azione(); await chiuse(0);
+    await azione(); await p.locator('.guida').getByRole('button', { name: 'Salta' }).click(); await chiuse(0);
     const d = await datiSalvati(p);
     assert.equal(d.casa, casa); assert.equal(d.avviato, true);
   }

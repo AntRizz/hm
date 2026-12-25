@@ -1,0 +1,17 @@
+/* Guida: velo con una finestra su ciò che si indica, contorno e riquadro del testo */
+.guida { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--inchiostro); overflow: hidden; animation: entra var(--medio); }
+.guida::backdrop { background: none; }
+.guida__velo { position: absolute; inset: 0; background: rgb(38 34 30 / .6); }
+.guida__esempi { position: absolute; inset: 0; pointer-events: none; }
+.guida__esempi .striscia, .guida__lista { background: var(--fondo); }
+/* Il prodotto di esempio prende il posto dell'invito del frigorifero vuoto */
+body:has(.guida__prodotto) .invito { visibility: hidden; }
+.guida__lista .voce__numero { text-align: center; }
+.guida__prodotto .targa { position: absolute; left: 0; width: 100%; text-align: center; font-size: var(--t-piccolo); line-height: 1rem; }
+.guida__luce { position: absolute; box-shadow: 0 0 0 3px var(--carta), 0 0 0 6px var(--accento); }
+.guida__riquadro { position: absolute; left: 0; right: 0; width: calc(100% - 2 * var(--margine)); max-width: 400px; margin: 0 auto; padding: var(--s5); border-radius: 24px; background: var(--fondo); box-shadow: var(--ombra-alta); }
+.guida__conta { font-size: var(--t-piccolo); line-height: 20px; color: var(--tenue); }
+.guida__riquadro h2 { margin: var(--s1) 0 var(--s2); }
+.guida__azioni { display: flex; justify-content: flex-end; gap: var(--s2); margin-top: var(--s4); }
+.guida__azioni .pulsante--testo { margin-right: auto; margin-left: calc(-1 * var(--s5)); }
+@media (orientation: landscape) and (max-height: 480px) and (pointer: coarse) { .guida { visibility: hidden; } }

@@ -1,6 +1,7 @@
 // Avvio, intestazione e passaggio tra i 5 pannelli (AVV-1, AVV-4, AVV-5, PAN-1, PAN-7). File del capo progetto.
 import { avviato, casa, inizia, leggiVista, osserva, salvaVista } from './dati.js';
 import { creaPannelloLuogo } from './griglia.js';
+import { apriGuida, preparaGuida } from './guida.js';
 import { apriPrimoAvvio } from './inserimento.js';
 import { creaPannelloLista } from './lista.js';
 import { LUOGHI } from './luoghi.js';
@@ -56,7 +57,8 @@ osserva(({ salvato, tipo }) => {
   if (tipo === 'cancella') chiudiAvviso();
   if (!salvato) avviso('Non riesco a salvare: la memoria del telefono è piena.', { errore: true });
 });
+preparaGuida(vaiA);
 vaiA(leggiVista().pannello ?? 'frigorifero');
 if (!recuperato) avviso('I dati salvati erano danneggiati. HM riparte da zero.', { errore: true, durata: 5000 });
-else if (!avviato()) apriPrimoAvvio();
+else if (!avviato()) apriPrimoAvvio().then(apriGuida); // la guida parte da sola solo per chi comincia da zero
 registraAppOffline();

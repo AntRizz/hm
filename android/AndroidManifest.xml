@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App Android di HM: una finestra che mostra app/, contenuta nell'APK. Nessun permesso di rete: i dati non possono uscire da soli. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.antrizz.hm">
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <application
+      android:label="Home Management"
+      android:icon="@mipmap/icona"
+      android:theme="@style/HM"
+      android:allowBackup="false"
+      android:enableOnBackInvokedCallback="true"
+      android:resizeableActivity="true"
+      android:supportsRtl="false">
+    <activity
+        android:name=".Principale"
+        android:exported="true"
+        android:launchMode="singleTask"
+        android:windowSoftInputMode="adjustResize"
+        android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|density|fontScale|uiMode|locale|layoutDirection|colorMode">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+    <provider
+        android:name=".FileCondivisi"
+        android:authorities="io.github.antrizz.hm.file"
+        android:exported="false"
+        android:grantUriPermissions="true" />
+  </application>
+</manifest>
